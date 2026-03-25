@@ -1,0 +1,36 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Post {
+  id          String   @id @default(cuid())
+  title       String
+  content     String
+  tags        String   // Stored as comma separated string
+  status      String   @default("DRAFT") // DRAFT, PENDING, PUBLISHED, FAILED
+  scheduledAt DateTime?
+  imageUrl    String?
+  metrics     String?  // JSON string
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Metrics {
+  id        String   @id @default(cuid())
+  postId    String   @unique
+  views     Int      @default(0)
+  likes     Int      @default(0)
+  collects  Int      @default(0)
+  comments  Int      @default(0)
+  updatedAt DateTime @updatedAt
+}
